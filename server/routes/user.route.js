@@ -1,8 +1,9 @@
 import express from "express";
-import { getallusers, login, logout, signup, updateProfile } from "../controller/user.controller.js";
+import { getallusers, login, logout, sendOtp, signup, updateProfile } from "../controller/user.controller.js";
 import secureRoute from "../middleware/secureRoute.js";
 
 const router = express.Router();
+router.post("/send-otp", sendOtp);
 router.post("/signup", signup);
 router.post("/login", login);
 router.post("/logout", logout);
